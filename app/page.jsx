@@ -1,9 +1,8 @@
-
+import Hero from "@/components/Hero";
 const HomePage = () => {
     return ( 
         <>
-       
-        <div className="text-9xl">Wellcome Back mama</div>
+        <Hero />
         </>
     
  );

@@ -1,5 +1,6 @@
 import '@/assets/styles/globals.css';
-import Navbar from '@/components/Navbar'
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
  
 const MainLoyout = ({children})=> {
   return ( 
@@ -7,6 +8,7 @@ const MainLoyout = ({children})=> {
       <body>
          <Navbar/>
         {children}
+        <Footer/>
       </body>
     </html>
    );

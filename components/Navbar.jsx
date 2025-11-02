@@ -14,7 +14,7 @@ const Navbar = () => {
 //   const {data: session} = useSession();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(true);
   const pathname = usePathname();
 
 //   useEffect(()=>{
@@ -22,8 +22,8 @@ const Navbar = () => {
 //   })
     return (  
       // console.log(session),
-    <nav className=" shadow-md  ">
-      <div className="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
+    <nav className=" shadow-md ">
+      <div className="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8 ">
         <div className="relative flex h-20 items-center justify-between">
           <div className="absolute inset-y-0 left-0 flex items-center md:hidden">
             
@@ -66,7 +66,7 @@ const Navbar = () => {
                 alt="app logo"
               />
 
-              <span className="hidden md:block text-white text-2xl font-bold ml-2"
+              <span className="hidden md:block text-gray-500  text-2xl font-bold ml-2"
                 >Todo</span
               >
             </Link>
@@ -75,17 +75,17 @@ const Navbar = () => {
               <div className="flex space-x-2">
                 <Link
                   href="/"
-                  className={`${pathname === '/' ? 'bg-blue-600' : ''} text-white hover:bg-gray-900 hover:text-white rounded-md px-3 py-2`}
+                  className={`${pathname === '/' ? 'text-pink ' : ''} text-gray-500  hover:bg-gray-900 hover:text-white rounded-md px-3 py-2`}
                   >Home</Link>
                 <Link
                   href="/about"
-                  className={`${pathname === '/about' ? 'bg-blue-600' : ''}text-white hover:bg-gray-900 hover:text-white rounded-md px-3 py-2`} 
+                  className={`${pathname === '/about' ? 'bg-btn-background' : ''}text-gray-500  hover:bg-gray-900 hover:text-white rounded-md px-3 py-2`} 
                   >About</Link>
                   {/* // Todo add task */}
                   {!isLoggedIn && (
                 <Link
                   href="/tasks/add"
-                  className={`${pathname ==='/tasks/add'? 'bg-black' : ''}text-white hover:bg-gray-900 hover:text-white rounded-md px-3 py-2`} 
+                  className={`${pathname ==='/tasks/add'? 'bg-btn-background' : ''}text-gray-500 hover:bg-gray-900 hover:text-white rounded-md px-3 py-2`} 
                   >Add Task</Link>)}
               </div>
             </div>
@@ -95,7 +95,7 @@ const Navbar = () => {
           <div className="hidden md:block md:ml-6">
             <div className="flex items-center">
               <button
-                className="flex items-center text-white bg-gray-700 hover:bg-gray-900 hover:text-white rounded-md px-3 py-2"
+                className="flex items-center text-white bg-btn-background hover:bg-gray-900 hover:text-white rounded-md px-3 py-2"
               >
                 {/* <FaGoogle className='mr-2' /> */}
                 <span>Login or Register</span>
@@ -221,7 +221,7 @@ const Navbar = () => {
           <button
             className="flex items-center text-white bg-gray-700 hover:bg-gray-900 hover:text-white rounded-md px-3 py-2 my-4"
           >
-            <i className="fa-brands fa-google mr-2"></i>
+             {/* <FaGoogle className='mr-2' /> */}
             <span>Login or Register</span>
           </button>
         </div>
