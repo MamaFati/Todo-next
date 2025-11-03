@@ -3,7 +3,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 const Footer = () => {
     const  currentYear = new Date().getFullYear()
-    return ( <footer className="bg-gray-200 py-4 mt-auto bottom-0">
+    return ( 
+    <footer className="bg-gray-800 text-gray-500 py-4 mt-auto ">
       <div
         className="container mx-auto flex flex-col md:flex-row items-center justify-between px-4"
       >
@@ -14,17 +15,18 @@ const Footer = () => {
           className="flex flex-wrap justify-center md:justify-start mb-4 md:mb-0"
         >
           <ul className="flex space-x-4">
-            <li><Link  href="/properties">Properties</Link></li>
+            <li><Link  href="/">Features</Link></li>
             <li><Link href="/">Terms of Service</Link></li>
           </ul>
         </div>
         <div>
           <p className="text-sm text-gray-500 mt-2 md:mt-0">
-            &copy; {currentYear} PropertyPulse. All rights reserved.
+            &copy; {currentYear} Todo. All rights reserved.
           </p>
         </div>
       </div>
-    </footer>  );
+    </footer>  
+    );
 }
  
 export default Footer;

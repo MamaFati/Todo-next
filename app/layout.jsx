@@ -5,7 +5,7 @@ import Footer from '@/components/Footer';
 const MainLoyout = ({children})=> {
   return ( 
     <html>
-      <body>
+      <body  className="min-h-screen flex flex-col">
          <Navbar/>
         {children}
         <Footer/>
