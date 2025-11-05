@@ -1,0 +1,49 @@
+import {Schema, model, models} from 'mongoose';
+ 
+
+const TaskSchema = new Schema(
+  {
+    owner: {
+      type: Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
+    title: {
+      type: String,
+      required: [true, "Title is required"],
+    },
+    description: {
+      type: String,
+      required: [true, "Description is required"],
+    },
+    priority: {
+      type: String,
+      enum: ["High", "Medium", "Low"],
+      default: "Medium",
+      required: true,
+    },
+    status: {
+      type: String,
+      enum: ["Not Started", "In Progress", "Completed"], // allowed values
+      default: "Not Started",  
+      required: true,
+    },
+    completed: {
+      type: Boolean,
+      default: false,
+    },
+    createdAt: {
+      type: Date,
+      default: Date.now,
+  },
+  updatedAt: {
+      type: Date,
+      default: Date.now,
+  },
+}, 
+  {
+    timestamps: true,
+  }
+);
+const Task = models.Task || model('Task', TaskSchema);
+export default Task;

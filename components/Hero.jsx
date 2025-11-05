@@ -1,4 +1,6 @@
+// import connectDB from "@/config/database"
 const HeroSection = () => {
+  // console.log(connectDB());
     return ( <>
         <section>
           <div className="container mx-auto flex flex-col items-center text-primary mt-28">
