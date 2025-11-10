@@ -1,6 +1,8 @@
+import CreateTask from "@/components/CreateTask";
+
 const TaskAddPage = () => {
     return ( <div>
-        <h1>Add Task</h1>
+         <CreateTask />
     </div> );
 }
  

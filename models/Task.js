@@ -24,7 +24,7 @@ const TaskSchema = new Schema(
     },
     status: {
       type: String,
-      enum: ["Not Started", "In Progress", "Completed"], // allowed values
+      enum: ["To Do", "In Progress", "Completed"], // allowed values
       default: "Not Started",  
       required: true,
     },
