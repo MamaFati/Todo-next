@@ -25,7 +25,6 @@ const Navbar = () => {
     setAuthProviders();
   }, []);
   return (
-    
     <nav className=" shadow-md ">
       <div className="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8 ">
         <div className="relative flex h-20 items-center justify-between">
@@ -88,14 +87,26 @@ const Navbar = () => {
                 </Link>
                 {/* // Todo add task */}
                 {session && (
-                  <Link
-                    href="/tasks/add"
-                    className={`${
-                      pathname === "/tasks/add" ? "bg-btn-background" : ""
-                    }text-gray-500 hover:bg-gray-400 hover:text-white rounded-md px-3 py-2`}
-                  >
-                    Add Task
-                  </Link>
+                  <>
+                    <Link
+                      href="/tasks/add"
+                      className={`${
+                        pathname === "/tasks/add" ? "bg-btn-background" : ""
+                      }text-gray-500 hover:bg-gray-400 hover:text-white rounded-md px-3 py-2`}
+                    >
+                      Add Task
+                    </Link>
+                    <Link
+                      href="/dashboard"
+                      className={`rounded-md px-3 py-2 hover:bg-gray-400 hover:text-white ${
+                        pathname === "/dashboard"
+                          ? "bg-btn-background text-white"
+                          : "text-gray-500"
+                      }`}
+                    >
+                      Dashboard
+                    </Link>
+                  </>
                 )}
               </div>
             </div>
@@ -165,7 +176,7 @@ const Navbar = () => {
                     <span className="sr-only">Open user menu</span>
                     <Image
                       className="h-8 w-8 rounded-full"
-                      src={profileImage ||  profileDefault}
+                      src={profileImage || profileDefault}
                       width={40}
                       height={40}
                       alt="User profile image"
@@ -207,9 +218,10 @@ const Navbar = () => {
                       role="menuitem"
                       tabIndex="-1"
                       id="user-menu-item-2"
-                      onClick={()=> {
-                        signOut(); 
-                        isProfileMenuOpen(false)}}
+                      onClick={() => {
+                        signOut();
+                        isProfileMenuOpen(false);
+                      }}
                     >
                       Sign Out
                     </button>
@@ -252,15 +264,16 @@ const Navbar = () => {
               </Link>
             )}
             {providers &&
-                  Object.values(providers).map((provider, index) => (
-                    <button 
-                     key={index}
-                      onClick={() => signIn(provider.id) }
-                    className="flex items-center text-white bg-gray-700 hover:bg-gray-900 hover:text-white rounded-md px-3 py-2 my-4">
-              <FaGoogle className="mr-2" />
-              <span>Login or Register</span>
-            </button>
-                  ))}
+              Object.values(providers).map((provider, index) => (
+                <button
+                  key={index}
+                  onClick={() => signIn(provider.id)}
+                  className="flex items-center text-white bg-gray-700 hover:bg-gray-900 hover:text-white rounded-md px-3 py-2 my-4"
+                >
+                  <FaGoogle className="mr-2" />
+                  <span>Login or Register</span>
+                </button>
+              ))}
           </div>
         </div>
       )}

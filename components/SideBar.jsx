@@ -9,7 +9,7 @@ const SideBar = ({ collapsed, setActiveKey }) => {
 
   const SIDEBAR_ITEMS = [
     { key: "overview", label: "Overview", icon: FaList, href: "/dashboard" },
-    { key: "tasks", label: "Tasks", icon: FaTasks, href: "/tasks" },
+    { key: "tasks", label: "Tasks", icon: FaTasks, href: "/dashboard/task" },
     {
       key: "calendar",
       label: "Calendar",
